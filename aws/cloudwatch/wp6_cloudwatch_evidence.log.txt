@@ -1,0 +1,22 @@
+2026-12-23T15:14:33.661000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba INIT_START Runtime Version: python:3.12.mainlinev2.v88	Runtime Version ARN: arn:aws:lambda:ap-southeast-1::runtime:c559a5e0257dabe85f1b7074e33b24bd98079da6b7f49a199748340fcba88509
+2026-12-23T15:14:33.745000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba START RequestId: fb9e17c5-7adc-4063-b8b7-df39e451f8e8 Version: $LATEST
+2026-12-23T15:14:33.746000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [INFO]	2026-12-23T15:14:33.745Z	fb9e17c5-7adc-4063-b8b7-df39e451f8e8	RETAILX WP6 event: {}
+2026-12-23T15:14:33.747000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba END RequestId: fb9e17c5-7adc-4063-b8b7-df39e451f8e8
+2026-12-23T15:14:33.761000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba REPORT RequestId: fb9e17c5-7adc-4063-b8b7-df39e451f8e8	Duration: 2.24 ms	Billed Duration: 83 ms	Memory Size: 128 MB	Max Memory Used: 32 MB	Init Duration: 79.92 ms
+2026-12-23T15:15:00.876000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba START RequestId: 663c39c1-70f9-4626-b0b8-9accea3aa295 Version: $LATEST
+2026-12-23T15:15:00.877000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [INFO]	2026-12-23T15:15:00.877Z	663c39c1-70f9-4626-b0b8-9accea3aa295	RETAILX WP6 event: {"force_failure": true}
+2026-12-23T15:15:00.878000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [ERROR] ValueError: Controlled failure test for WP6
+Traceback (most recent call last):
+  File "/var/task/lambda_function.py", line 11, in lambda_handler
+    raise ValueError("Controlled failure test for WP6")
+2026-12-23T15:15:00.883000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba END RequestId: 663c39c1-70f9-4626-b0b8-9accea3aa295
+2026-12-23T15:15:00.883000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba REPORT RequestId: 663c39c1-70f9-4626-b0b8-9accea3aa295	Duration: 5.85 ms	Billed Duration: 6 ms	Memory Size: 128 MB	Max Memory Used: 32 MB
+2026-12-23T15:15:25.293000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba START RequestId: 7bd927c8-e70c-46e8-ab3d-06d9fb2cf2e7 Version: $LATEST
+2026-12-23T15:15:25.293000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [INFO]	2026-12-23T15:15:25.293Z	7bd927c8-e70c-46e8-ab3d-06d9fb2cf2e7	RETAILX WP6 event: {}
+2026-12-23T15:15:25.295000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba END RequestId: 7bd927c8-e70c-46e8-ab3d-06d9fb2cf2e7
+2026-12-23T15:15:25.295000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba REPORT RequestId: 7bd927c8-e70c-46e8-ab3d-06d9fb2cf2e7	Duration: 1.53 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 32 MB
+2026-12-23T15:19:06.685000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba START RequestId: f2169ddb-a9bf-45b4-83e3-e7978f5f0cc5 Version: $LATEST
+2026-12-23T15:19:06.724000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [INFO]	2026-12-23T15:19:06.724Z	f2169ddb-a9bf-45b4-83e3-e7978f5f0cc5	RETAILX WP6 event: {"Records": [{"eventVersion": "2.7", "eventSource": "aws:s3", "awsRegion": "ap-southeast-1", "eventTime": "2026-12-23T15:19:05.739Z", "eventName": "ObjectCreated:Put", "userIdentity": {"principalId": "AAMLDPVS6JH0V"}, "requestParameters": {"sourceIPAddress": "47.129.132.10"}, "responseElements": {"x-amz-request-id": "9Z0S4EDZ50ZFM784", "x-amz-id-2": "uROYkqiEJYeg4hjLxlatAPZvryl5bf4afTWGo21wZhAoZGYD8BrgpR4iKd7dlrNuF7lAMZ6erIu93g8BBUGSuR4gp05fUKWB"}, "s3": {"s3SchemaVersion": "1.0", "configurationId": "RETAILX-WP6-S3-Trigger", "bucket": {"name": "retailx-datawarehouse-2026", "ownerIdentity": {"principalId": "AAMLDPVS6JH0V"}, "arn": "arn:aws:s3:::retailx-datawarehouse-2026"}, "object": {"key": "raw/wp6_trigger_test.csv", "size": 43, "eTag": "d4afbe295507e2d42170880c12cde3c1", "versionId": "ctyYQ6CNt067rk.qE3dHryi6ixXCrUdR", "sequencer": "006B2BE669B396DFB5"}}}]}
+2026-12-23T15:19:06.724000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba [INFO]	2026-12-23T15:19:06.724Z	f2169ddb-a9bf-45b4-83e3-e7978f5f0cc5	S3 object received: bucket=retailx-datawarehouse-2026 key=raw/wp6_trigger_test.csv
+2026-12-23T15:19:06.726000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba END RequestId: f2169ddb-a9bf-45b4-83e3-e7978f5f0cc5
+2026-12-23T15:19:06.726000+00:00 2026/12/23/[$LATEST]f9cc25ad84de406a840de00c8591f8ba REPORT RequestId: f2169ddb-a9bf-45b4-83e3-e7978f5f0cc5	Duration: 39.98 ms	Billed Duration: 40 ms	Memory Size: 128 MB	Max Memory Used: 33 MB
