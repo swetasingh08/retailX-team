@@ -2,6 +2,16 @@
 
 An end-to-end Oracle warehouse and AWS data lake pipeline for retail CSV and JSONL files. Both workstreams share batch identity and reconcile their outputs.
 
+## Project Overview
+
+RETAILX investigates retail source data, applies quality rules, models
+historical product changes and supports sales and inventory analysis. The
+project covers profiling, Oracle warehouse modelling, SQL analytics,
+Python/PySpark processing, AWS deployment, reliability testing and documentation.
+
+The Oracle warehouse and AWS data lake are separate workstreams connected
+through batch identity and an S3 sales export.
+
 ## Architecture
 
 ![RETAILX data platform architecture](docs/RETAILX_Architecture_Diagram.png)
@@ -134,6 +144,33 @@ intervals.
 
 ## Cloud Execution
 
+The project bucket is `retailx-datawarehouse-2026`. The reported AWS region
+is `ap-southeast-1` (Asia Pacific, Singapore).
+
+### S3 prefixes
+
+| Prefix | Purpose |
+|---|---|
+| `raw/` | Original source files |
+| `processed/` | Classified Parquet outputs |
+| `curated/` | Committed Oracle sales export |
+| `rejects/` | Rejected records, where published |
+| `quarantine/` | Held inputs, where published |
+| `code/wp5/` | Python code and tests, if uploaded |
+| `reports/wp1/` | Profiling evidence |
+| `reports/wp4/` | SQL tuning evidence |
+| `reports/wp5/` | Processing and test evidence |
+| `reports/wp6/` | Cloud execution evidence |
+| `reports/wp7/` | Incident evidence |
+| `athena-results/` | Athena query results |
+
+The reported S3 event demonstration uses Lambda
+`retailx-wp6-s3-trigger` and CloudWatch log group
+`/aws/lambda/retailx-wp6-s3-trigger`. A successful invocation, a controlled
+failure, a subsequent successful invocation and an S3 object-created event
+were shown in the shared logs. This Lambda demonstrates event logging.
+The Glue/Step Functions verification workflow has separate execution evidence.
+
 The AWS runbook gives the catalog DDL, Glue job arguments, workflow rendering
 and controlled mismatch test.
 
@@ -209,6 +246,93 @@ Each member should verify their contribution and explain a trade-off.
 | WP6 | AWS deployment and orchestration |
 | WP7 | Reliability, reconciliation and incident response |
 | WP8 | Documentation and viva |
+
+## Additional AWS Analysis Notes
+
+The following figures and catalog names were supplied in the project notes.
+They describe a separately reported AWS analysis and require confirmation
+against the actual catalog, query results and batch before submission.
+The Oracle results above are the reference for the Oracle workstream.
+
+### Reported catalog
+
+The notes name the Glue database `retailx_db` and list these tables:
+
+| Type | Tables |
+|---|---|
+| Dimensions | `dim_customer`, `dim_date`, `dim_product`, `dim_product_complete`, `dim_store`, `dim_supplier` |
+| Facts | `fact_sales`, `fact_inventory` |
+| Source, staging and quality | `customers`, `products`, `product_updates`, `stores`, `suppliers`, `sales_processed`, `sales_rejected`, `sales_duplicates`, `inventory_accepted`, `inventory_movements`, `inventory_rejected` |
+
+The repository's Athena DDL uses `retailx_analytics` for the Oracle sales
+candidate. Verify any additional `retailx_db` tables in the AWS console.
+The Oracle sales fact grain is one accepted transaction ID per row.
+Inventory movement grain is one movement ID per row. Absolute stock on hand
+requires an opening balance.
+
+### Reported AWS reconciliation
+
+| Dataset | Source | Accepted | Rejected | Duplicates |
+|---|---:|---:|---:|---:|
+| Sales | 300,350 | 299,207 | 650 | 493 |
+| Inventory | 50,000 | 42,989 | 7,011 | Not reported |
+
+The notes report 20,000 activity events, 20,000 unique event IDs and zero
+missing required fields. They describe product `P99999` using unknown
+product key 0. Confirm the applicable handling in each workstream.
+
+The notes report 1,380 product versions across 1,200 products, including
+180 historical versions. They report 299,207 fact sales and zero revenue
+difference. These figures differ from the previously reported Oracle batch
+above. Compare the exact source manifest and rule definitions before claiming
+cross-platform reconciliation.
+
+### Reported Athena tuning example
+
+The notes describe a second-highest product revenue query using
+`DENSE_RANK`. The reported result was `P00995`, revenue 3,869,927.35,
+rank 2. Reported execution time changed from 939 ms to 802 ms with
+1,889,968 bytes scanned in both runs. A single timing comparison does not
+establish a repeatable performance improvement. Retain the actual plans
+and query IDs with the evidence.
+
+### Reported incident demonstration
+
+The notes describe duplicate-batch and unexpected-column detection
+(`unexpected_column`), manual copying of the schema variation to
+quarantine, and a corrected sample reconciliation of
+9,850 = 9,820 + 16 + 14. The repository's WP7 runbook also describes the
+integrated checkpoint gate. Keep the manual demonstration and automated
+gate results distinct.
+
+### Evidence locations
+
+The notes reference `reports/wp1/`, `reports/wp4/`, `reports/wp6/` and
+`reports/wp7/` in S3. Verify the objects exist before submission. Local
+evidence and run instructions are indexed in
+[docs/evidence/README.md](docs/evidence/README.md).
+
+The notes also report 38 inventoried files, 413 column profiles and 10
+quality findings for WP1. Their WP5 sample balance is
+9,850 = 9,820 accepted + 16 rejected + 14 duplicates. This sample is distinct
+from the repository's `tests/sample` fixture.
+
+### Python component locations
+
+The repository uses these paths for the corresponding tasks:
+
+| Task | File |
+|---|---|
+| Parameterized ingestion | [run_pipeline.py](python/runner/run_pipeline.py) |
+| Quality validation | [03_quality.sql](oracle/plsql/03_quality.sql) |
+| Local JSON flattening | [flatten_activity.py](aws/glue/pyspark/flatten_activity.py) |
+| Glue activity transformation | [curate_activity.py](aws/glue/pyspark/curate_activity.py) |
+| Batch identity and schema checkpoint | [batch_checkpoint.py](python/runner/batch_checkpoint.py) |
+| Validation unit tests | [test_wp5_rules.py](tests/test_wp5_rules.py) |
+
+Run the local tests with `python -m unittest discover -s tests -v`.
+See [WP5](python/runner/WP5_RUNBOOK.md) for transformation commands and
+[WP7](python/runner/WP7_RUNBOOK.md) for recovery instructions.
 
 ## Project Outcome
 
