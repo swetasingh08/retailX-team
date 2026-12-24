@@ -11,7 +11,7 @@ Report 9 requires [00_inventory_opening.sql](00_inventory_opening.sql) once.
 Populate it only with authoritative opening balances for the same batch and
 store/product pairs. The movement data alone cannot establish absolute stock.
 Pairs without a balance return NULL and OPENING REQUIRED. Negative calculated
-balances are flagged. The opening is immediately before movements on opening_date.
+balances are flagged. The opening is immediately before movements on opening_date .
 
 City in sales reports is the store city, while report 4 uses the customer's
 home city and the mean spend of known purchasing customers in that city.
