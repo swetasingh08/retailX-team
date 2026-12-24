@@ -16,4 +16,4 @@ CloudWatch is used to monitor AWS Lambda executions and capture application logs
 CloudWatch helps identify execution errors, monitor Lambda activity and troubleshoot failures.
 
 ## Status
-CloudWatch logging configured and tested successfully.
+CloudWatch logging configured and tested successfully .
